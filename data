@@ -1,0 +1,20 @@
+---
+class: standard
+completed: 2026-10-21T05:10:22Z
+created: 2026-10-21T04:45:57Z
+id: 11
+priority: low
+started: 2026-10-21T05:10:22Z
+status: done
+tags:
+- live-k53
+title: 'Host-Key-Hinweis auch bei Connection refused: nur zeigen, wenn der Fehler
+  known_hosts betrifft'
+updated: 2026-10-21T05:10:22Z
+---
+
+Live-Fund aus rex-rancher #53 (2026-10-21): Beim Warten auf einen rebootenden Host meldet connect 'LibSSH: can't connect to 10.230.30.250: Connection refused -- host key checking is on: add the host to known_hosts (ssh-keyscan) or opt out ...'. Der Hinweis ist dort falsch und schickt den Leser auf die falsche Spur (strict abschalten). Net::LibSSH nennt bei allen Host-Key-Fehlern 'known_hosts' in der Meldung.
+
+Done when: Hinweis nur bei einem Fehler mit known_hosts; Test gegen TestSSHD (unbekannter Key: Hinweis da) und einen geschlossenen Port (Hinweis fehlt).
+
+2026-10-21 05:10 Gefixt 6824fee: Hinweis nur bei known_hosts im Fehler; t/08-connect-hint.t (TestSSHD unbekannter Key: Hinweis da; geschlossener Port: kein Hinweis), Gegenprobe gegen main rot, Suite 9/90 grün.
