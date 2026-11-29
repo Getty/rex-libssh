@@ -1,0 +1,19 @@
+---
+class: standard
+completed: 2026-11-29T05:35:52Z
+created: 2026-11-29T05:32:35Z
+id: 12
+priority: medium
+started: 2026-11-29T05:35:52Z
+status: done
+tags:
+- fs
+- portability
+- cpantesters
+title: 'stat on BSD targets: Fs::LibSSH asks GNU stat -c only; tests assume /etc/hostname'
+updated: 2026-11-29T05:35:52Z
+---
+
+CPAN Testers, 0.006 on FreeBSD (srezic), 4 FAILs, e.g. report 7910886a-eb13-11f1-9b8d-8ff66d8775ea: "Can't stat" from Rex::Commands::Fs for existing files (/etc/passwd, a temp dir, "has space.txt"). Rex::Interface::Fs::LibSSH::stat ran only "stat -c ...", which BSD stat does not have; Rex stats through it for stat, mkdir and the mode/owner checks of file and mkdir. t/01 and t/02 check /etc/hostname, which FreeBSD lacks. Fix in progress: GNU/BusyBox stat first, BSD "stat -f %Mp%Lp %z %u %g %a %m" as fallback (special bits kept like GNU %a), tests write their own files, new t/09-bsd-stat.t with a BSD-style stat at the front of the login PATH. Open for the maintainer: whether BSD targets are supported officially.
+
+Committed in 83cbed8 (main, pushed): BSD stat fallback with %Mp%Lp, t/09-bsd-stat.t, t/01 and t/02 on their own files. prove -lr t/ green, 10 files, 101 tests. Real FreeBSD confirmation comes with the next smoker run of the release.
