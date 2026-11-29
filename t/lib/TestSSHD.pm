@@ -18,7 +18,7 @@ my $SFTP_SERVER = do {
 };
 
 sub start {
-    my ($class) = @_;
+    my ( $class, %opt ) = @_;
 
     my $sshd = do {
         my ($found) = grep { -x $_ } qw(/usr/sbin/sshd /usr/bin/sshd);
@@ -70,6 +70,7 @@ UsePAM no
 AllowUsers $user
 CONFIG
     print $fh "Subsystem sftp $SFTP_SERVER\n" if $SFTP_SERVER;
+    print $fh "$opt{config}\n" if defined $opt{config};
     close $fh;
 
     my $pid = fork();

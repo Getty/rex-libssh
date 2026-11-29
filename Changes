@@ -1,6 +1,15 @@
 Revision history for Rex-LibSSH
 
 {{$NEXT}}
+  - Rex::Interface::Fs::LibSSH::stat works on BSD targets (FreeBSD, macOS,
+    OpenBSD): it asks GNU/BusyBox stat first and falls back to BSD stat
+    (-f), with the same six fields, the mode including the setuid, setgid
+    and sticky bits as on Linux. Rex's stat and mkdir and the mode and
+    owner checks of file and mkdir stat through this backend, so they now
+    work on existing files there too; before, they died with "Can't stat".
+  - The tests check files they write themselves, also on systems without
+    /etc/hostname such as FreeBSD. The new t/09-bsd-stat.t runs the live
+    sshd with a BSD-style stat at the front of the login PATH.
 
 0.006     2026-11-26 04:10:20Z
   - Requires Net::LibSSH 0.005 and with it Alien::libssh 0.003, whose own
