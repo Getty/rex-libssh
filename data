@@ -1,0 +1,31 @@
+---
+claimed_at: 2026-12-01T07:19:25Z
+claimed_by: k14-perl-minimum
+class: standard
+completed: 2026-12-01T07:19:20Z
+created: 2026-12-01T03:54:26Z
+id: 14
+priority: medium
+started: 2026-12-01T07:15:09Z
+status: done
+tags:
+- smoke
+- cpantesters
+- meta
+title: Declare perl 5.014004 as the minimum, as Rex 1.16.1 requires
+updated: 2026-12-01T07:19:25Z
+---
+
+The cpanfile declares no perl, so META says nothing and a CPAN tester on perl 5.8 tries the install anyway: Net::LibSSH 0.006 requires perl 5.010 and Rex 1.16.1 does not even configure on 5.8. The result is a DEPFAIL on old-perl smokers instead of an NA. This is the same class as the Dist::Zilla plugins, which now declare 5.022.
+
+Seen in the local smoke of 2026-12-01: rex-libssh on perl 5.8 ends as DEPS (Rex configure failed, Net::LibSSH not installable).
+
+Done when: cpanfile has requires perl 5.010 (or higher, if Rex itself needs more: check its META), Changes has an entry, and META.json from dzil build carries it.
+
+Maintainer decision: declare perl 5.014004, not 5.010. Rex 1.16.1's META has runtime requires perl 5.014004 and this dist requires Rex 1.16.0, so 5.010 would leave 5.10/5.12 smokers in a DEPFAIL. META.json must carry it under runtime requires.
+
+2026-12-01 07:16 cpanfile: requires 'perl', '5.014004' at top level (runtime). Changes: one entry under {{$NEXT}}. dzil build (Rex-LibSSH-0.007) puts it in META.json prereqs.runtime.requires as "perl" : "5.014004", in META.yml requires, and in Makefile.PL as 'use 5.014004;' plus MIN_PERL_VERSION. Installed Rex 1.16.1 MYMETA confirms runtime perl 5.014004. Build output removed with dzil clean; tree holds only cpanfile and Changes. Test suite not run by the worker (reviewer runs dzil test). Not changed, for the record: no 'use 5.014' in lib/, dist.ini untouched.
+
+2026-12-01 07:16 Done: cpanfile declares perl 5.014004 as runtime requirement, Changes entry added. Verified with dzil build: META.json prereqs.runtime.requires carries "perl" : "5.014004". Uncommitted in worktree branch worktree-k14-perl-minimum; test suite not run by the worker.
+
+Committed as 2dfe0e0ffaf00323b31cae7191c38220a9dbb16f on branch worktree-k14-perl-minimum (not pushed, not merged).
