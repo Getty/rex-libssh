@@ -1,6 +1,6 @@
 Revision history for Rex-LibSSH
 
-{{$NEXT}}
+0.007     2026-12-01 19:28:30Z
   - The tests against a local sshd skip for a user whose login shell runs no
     commands (nologin, false): sshd runs every command through that shell
   - Rex::Interface::Fs::LibSSH::stat works on BSD targets (FreeBSD, macOS,
