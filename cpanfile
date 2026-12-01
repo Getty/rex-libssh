@@ -1,3 +1,4 @@
+requires 'perl',        '5.014004';
 requires 'Net::LibSSH', '0.006';
 requires 'Rex',         '1.16.0';
 
