@@ -1,0 +1,18 @@
+---
+class: standard
+completed: 2026-12-02T03:57:30Z
+created: 2026-12-02T03:57:14Z
+id: 15
+priority: high
+started: 2026-12-02T03:57:30Z
+status: done
+tags:
+- tests
+- bsd
+title: t/09-bsd-stat.t fails on real BSD hosts
+updated: 2026-12-02T03:57:30Z
+---
+
+CPAN Testers FAIL for 0.007 on FreeBSD, MidnightBSD and darwinish (5.24 and 5.44): t/09 builds its BSD stat stand-in on the host /usr/bin/stat with -c, but on a BSD host that already is BSD stat, so every stat fails ("Cannot stat .../probe.txt", no plan). Reproduced in a Debian container whose /usr/bin/stat behaves like FreeBSD stat. Done: t/09 asks the host stat which flavour it is; on BSD the target runs the real BSD stat, on GNU/BusyBox the stand-in as before; otherwise skip.
+
+2026-12-02 03:57 Fixed in bfcce56: with FreeBSD-like stat the unchanged test fails as on the smokers (1 test, exit 254); fixed t/09 11/11 and whole suite PASS (101 tests); with GNU stat t/09 11/11 PASS.
