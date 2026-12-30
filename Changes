@@ -1,6 +1,6 @@
 Revision history for Rex-LibSSH
 
-{{$NEXT}}
+0.008     2026-12-30 04:04:26Z
   - t/09-bsd-stat.t runs on BSD hosts: there the target uses the host's own
     BSD stat, and the GNU-based stand-in is built only where stat is GNU or
     BusyBox stat
